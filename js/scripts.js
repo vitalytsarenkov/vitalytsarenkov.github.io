@@ -248,18 +248,18 @@ function initModal() {
 
     if (!modal) return;
 
-    const images = document.images;
-
     const MODAL_TRANSITION = 200;
-
     const blockTouchMove = (event) => event.preventDefault();
 
-    const modalClose = body.querySelector('.modal-close');
-    const zoomOut = body.querySelector('.zoom-out');
-    const zoomIn = body.querySelector('.zoom-in');
-    const modalImageContainer = body.querySelector('.modal-image-container');
-    const loadingDots = body.querySelector('.loading-dots');
-    const modalImage = body.querySelector('.modal-image');
+    const page = body.querySelector('.page');
+    const images = document.images;
+
+    const modalClose = modal.querySelector('.modal-close');
+    const zoomOut = modal.querySelector('.zoom-out');
+    const zoomIn = modal.querySelector('.zoom-in');
+    const modalImageContainer = modal.querySelector('.modal-image-container');
+    const loadingDots = modal.querySelector('.loading-dots');
+    const modalImage = modal.querySelector('.modal-image');
 
     let modalWidthBefore = 0;
     let modalHeightBefore = 0;
@@ -328,6 +328,7 @@ function initModal() {
 
             setTimeout(() => {
                 body.classList.remove('unclicable');
+                page.classList.add('zero-opacity');
             }, MODAL_TRANSITION);
         });
     }
@@ -385,6 +386,7 @@ function initModal() {
         if (body.classList.contains('unclicable')) return;
 
         body.classList.add('unclicable');
+        page.classList.remove('zero-opacity');
         modal.classList.remove('show-modal');
 
         openedImage.focus({
