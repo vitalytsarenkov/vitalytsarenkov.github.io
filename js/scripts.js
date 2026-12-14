@@ -352,7 +352,7 @@ function initModal() {
         if (imageWidth <= window.innerWidth && imageHeight <= window.innerHeight) {
             modalImage.classList.remove('fit-content');
             modalImage.classList.add('fit-size');
-        } else if (!isPortrait()) {
+        } else if (!isPortrait() || page.classList.contains('zoom-modal-out')) {
             zoomModalOut();
         }
 
