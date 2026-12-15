@@ -134,74 +134,54 @@ function initCarousels() {
     if (!carousels.length) return;
 
     function setupCarousel(carousel) {
+        const skips = carousel.classList.contains('skip') ? carousel.querySelectorAll('.carousel-content li > *') : [];
+
         const carouselContent = carousel.querySelector('.carousel-content');
-        const titles = carousel.querySelectorAll('.carousel-title li');
-        const contents = carousel.querySelectorAll('.carousel-content li');
-        const skips = carousel.querySelectorAll('.carousel-content li *');
-        const positions = carousel.querySelectorAll('.carousel-position li');
-        const captions = carousel.querySelectorAll('.carousel-figcaption > li');
-        const links = carousel.querySelectorAll('.carousel-link li');
+
         const left = carousel.querySelector('.left');
         const right = carousel.querySelector('.right');
 
+        const contents = carousel.querySelectorAll('.carousel-content li');
+        const positions = carousel.querySelectorAll('.carousel-position li');
+        const captions = carousel.querySelectorAll('.carousel-figcaption > li');
+        const links = carousel.querySelectorAll('.carousel-link li');
+
+        const amount = contents.length;
+
         let counter = 0;
-        let amount = contents.length;
-        let currentTitle = titles[0];
+
         let currentContent = contents[0];
         let currentPosition = positions[0];
         let currentCaption = captions[0];
         let currentLink = links[0];
 
         function navigate(direction) {
-            currentTitle.classList.remove('shown');
-            currentContent.classList.remove('shown');
-            currentPosition.classList.remove('shown');
-            currentCaption.classList.remove('shown');
-            if (currentLink) {
-                currentLink.classList.remove('shown');
-            }
-
-            if (carousel.classList.contains('skip')) {
+            if (skips.length) {
                 skips[counter].removeAttribute('id');
             }
 
-            counter = counter + direction;
+            updateSlide('remove');
 
-            if (direction === -1 && counter < 0) {
-                counter = amount - 1;
-            }
-            if (direction === 1 && !contents[counter]) {
-                counter = 0;
-            }
+            counter = (counter + direction + amount) % amount;
 
-            if (titles.length > 1) {
-                currentTitle = titles[counter];
-            } else {
-                currentTitle = titles[0];
-            }
             currentContent = contents[counter];
             currentPosition = positions[counter];
-            if (captions.length > 1) {
-                currentCaption = captions[counter];
-            } else {
-                currentCaption = captions[0];
-            }
-            if (links.length > 1) {
-                currentLink = links[counter];
-            } else {
-                currentLink = links[0];
-            }
+            currentCaption = captions[counter] || captions[0];
+            currentLink = links[counter] || links[0];
 
-            currentTitle.classList.add('shown');
-            currentContent.classList.add('shown');
-            currentPosition.classList.add('shown');
-            currentCaption.classList.add('shown');
-            if (currentLink) {
-                currentLink.classList.add('shown');
-            }
-
-            if (carousel.classList.contains('skip')) {
+            if (skips.length) {
                 skips[counter].setAttribute('id', 'skip');
+            }
+
+            updateSlide('add');
+        }
+
+        function updateSlide(action) {
+            currentContent.classList[action]('shown');
+            currentPosition.classList[action]('shown');
+            currentCaption.classList[action]('shown');
+            if (currentLink) {
+                currentLink.classList[action]('shown');
             }
         }
 
@@ -215,24 +195,31 @@ function initCarousels() {
 
         navigate(0);
 
-        let swipeDistance;
-        let swipeStart;
-        let swipeEnd;
+        let swipeStart = null;
 
         carouselContent.addEventListener('pointerdown', (event) => {
             swipeStart = event.clientX;
         });
 
         carouselContent.addEventListener('pointerup', (event) => {
-            swipeEnd = event.clientX;
-            swipeDistance = Math.abs(swipeStart - swipeEnd);
-            if (swipeDistance > 5) {
+            if (swipeStart === null) return;
+
+            const swipeEnd = event.clientX;
+            const swipeDistance = Math.abs(swipeStart - swipeEnd);
+
+            if (swipeDistance > 30) {
                 if (swipeEnd > swipeStart) {
                     navigate(-1);
                 } else {
                     navigate(1);
                 }
             }
+
+            swipeStart = null;
+        });
+
+        carouselContent.addEventListener('pointercancel', () => {
+            swipeStart = null;
         });
     }
 
@@ -916,7 +903,7 @@ function initSkipNavigation() {
     if (!skipNavigation) return;
 
     skipNavigation.addEventListener('click', () => {
-        document.getElementById('skip')?.focus();
+        document.getElementById('skip').focus();
     });
 }
 
@@ -940,16 +927,14 @@ function initScrollTopButton() {
     const logo = body.querySelector('.logo');
 
     topScrollButton.addEventListener('click', (event) => {
-        window.scrollTo({
-            top: 0,
-        });
+        window.scrollTo(0, 0);
 
-        logo?.focus({
+        logo.focus({
             preventScroll: true,
         });
 
-        if (event.pointerType === 'mouse') {
-            logo?.blur();
+        if (event.detail > 0) {
+            logo.blur();
         }
     });
 }

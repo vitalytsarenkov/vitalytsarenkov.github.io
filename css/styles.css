@@ -504,7 +504,6 @@ li {
     font-size: 0.75rem;
 }
 
-.carousel-title li,
 .carousel-content li,
 .carousel-position li,
 .carousel-figcaption > li,
@@ -512,7 +511,6 @@ li {
     display: none;
 }
 
-.carousel-title li.shown,
 .carousel-content li.shown,
 .carousel-position li.shown,
 .carousel-figcaption > li.shown,
