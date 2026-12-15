@@ -2,9 +2,11 @@
     --header-height: 2.5rem;
     --nav-width: 120px;
 
-    --menu-transition: 0.2s;
     --mode-transition: 0.2s;
     --page-transition: 0.4s;
+
+    /* Must match MENU_TRANSITION */
+    --menu-transition: 0.2s;
 
     /* Must match MODAL_TRANSITION */
     --modal-transition: 0.2s;
@@ -403,7 +405,7 @@ body.has-scroll .top-scroll-button {
 
 /* Toggle menu */
 
-.unclicable {
+.unclickable {
     pointer-events: none;
 
     user-select: none;
@@ -414,15 +416,15 @@ body.has-scroll .top-scroll-button {
     overflow: hidden;
 }
 
-.toggle-menu-open {
+.hide-menu-open {
     display: none;
 }
 
-.toggle-menu-close {
+.show-menu-close {
     display: block;
 }
 
-.toggle-sidebar {
+.show-sidebar {
     display: flex;
 }
 
@@ -618,7 +620,7 @@ li {
     display: block;
 }
 
-body.unclicable .modal-image-container {
+body.unclickable .modal-image-container {
     pointer-events: none !important;
 }
 

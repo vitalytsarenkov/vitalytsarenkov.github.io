@@ -3,21 +3,98 @@
 const html = document.querySelector('html');
 const body = document.querySelector('body');
 
-function preventDefaultScroll(event) {
-    event.preventDefault();
-}
+// Accessibility navigation
 
-function disableScroll(element) {
-    element.classList.add('hide-scroll');
-    body.addEventListener('touchmove', preventDefaultScroll, {
-        passive: false,
+function initSkipNavigation() {
+    const skipNavigation = body.querySelector('.skip-navigation');
+
+    if (!skipNavigation) return;
+
+    skipNavigation.addEventListener('click', () => {
+        document.getElementById('skip').focus();
     });
 }
 
-function enableScroll(element) {
-    element.classList.remove('hide-scroll');
-    body.removeEventListener('touchmove', preventDefaultScroll);
+initSkipNavigation();
+
+// Menu
+
+function initMenu() {
+    const sidebar = body.querySelector('.sidebar');
+
+    if (!sidebar) return;
+
+    const MENU_TRANSITION = 200;
+    const blockTouchMove = (event) => event.preventDefault();
+
+    const menuOpen = body.querySelector('.menu-open');
+    const menuClose = body.querySelector('.menu-close');
+
+    const sidebarStyle = getComputedStyle(sidebar);
+
+    let isMenuOpen = false;
+
+    function updateMenu() {
+        const action = isMenuOpen ? 'add' : 'remove';
+
+        menuOpen.classList[action]('hide-menu-open');
+        menuClose.classList[action]('show-menu-close');
+
+        if (isMenuOpen && sidebarStyle.position === 'fixed') {
+            html.classList.add('hide-scroll');
+            body.addEventListener('touchmove', blockTouchMove, { passive: false });
+        } else {
+            html.classList.remove('hide-scroll');
+            body.removeEventListener('touchmove', blockTouchMove);
+        }
+    }
+
+    menuOpen.addEventListener('click', () => {
+        body.classList.add('unclickable');
+        sidebar.classList.add('show-sidebar');
+
+        isMenuOpen = true;
+
+        updateMenu();
+
+        requestAnimationFrame(() => {
+            requestAnimationFrame(() => {
+                sidebar.classList.add('full-opacity');
+            });
+        });
+
+        setTimeout(() => {
+            body.classList.remove('unclickable');
+        }, MENU_TRANSITION);
+    });
+
+    menuClose.addEventListener('click', () => {
+        body.classList.add('unclickable');
+        sidebar.classList.remove('full-opacity');
+
+        isMenuOpen = false;
+
+        updateMenu();
+
+        setTimeout(() => {
+            body.classList.remove('unclickable');
+            sidebar.classList.remove('show-sidebar');
+        }, MENU_TRANSITION);
+    });
+
+    window.addEventListener('resize', () => {
+        if (isMenuOpen && sidebarStyle.position !== 'fixed') {
+            sidebar.classList.remove('show-sidebar');
+            sidebar.classList.remove('full-opacity');
+
+            isMenuOpen = false;
+
+            updateMenu();
+        }
+    });
 }
+
+initMenu();
 
 // Toggle dark and light modes
 
@@ -49,82 +126,17 @@ function initModeToggle() {
         localStorage.setItem('mode', newMode);
         currentMode = newMode;
 
-        body.classList.add('unclicable');
+        body.classList.add('unclickable');
         html.classList.toggle('toggle-mode');
 
         setTimeout(() => {
             html.classList.toggle('toggle-mode');
-            body.classList.remove('unclicable');
+            body.classList.remove('unclickable');
         }, modeTransitionMs);
     });
 }
 
 initModeToggle();
-
-// Toggle menu
-
-function initSidebar() {
-    const sidebar = body.querySelector('.sidebar');
-
-    if (!sidebar) return;
-
-    const menuOpen = body.querySelector('.menu-open');
-    const menuClose = body.querySelector('.menu-close');
-
-    let sidebarState = getComputedStyle(sidebar);
-
-    const menuTransition = getComputedStyle(html).getPropertyValue('--menu-transition');
-    const menuTransitionMs = parseFloat(menuTransition) * 1000;
-
-    let isMenuOpen;
-
-    function updateScroll() {
-        if (sidebarState.getPropertyValue('position') === 'fixed') {
-            disableScroll(html);
-        } else {
-            enableScroll(html);
-        }
-    }
-
-    window.addEventListener('resize', () => {
-        if (isMenuOpen === true) {
-            updateScroll();
-        }
-    });
-
-    menuOpen.addEventListener('click', () => {
-        body.classList.add('unclicable');
-        isMenuOpen = true;
-        disableScroll(html);
-        menuOpen.classList.toggle('toggle-menu-open');
-        menuClose.classList.toggle('toggle-menu-close');
-        sidebar.classList.toggle('toggle-sidebar');
-
-        setTimeout(() => {
-            sidebar.classList.add('full-opacity');
-        }, 100);
-
-        setTimeout(() => {
-            body.classList.remove('unclicable');
-        }, menuTransitionMs);
-    });
-
-    menuClose.addEventListener('click', () => {
-        body.classList.add('unclicable');
-        isMenuOpen = false;
-        enableScroll(html);
-        menuOpen.classList.toggle('toggle-menu-open');
-        menuClose.classList.toggle('toggle-menu-close');
-        sidebar.classList.remove('full-opacity');
-
-        setTimeout(() => {
-            sidebar.classList.toggle('toggle-sidebar');
-            body.classList.remove('unclicable');
-        }, menuTransitionMs);
-    });
-}
-
-initSidebar();
 
 // Carousel
 
@@ -289,7 +301,7 @@ function initModal() {
             html.style.paddingRight = `${scrollbarWidth}px`;
 
             html.classList.add('hide-scroll');
-            body.classList.add('unclicable');
+            body.classList.add('unclickable');
 
             body.addEventListener('touchmove', blockTouchMove, { passive: false });
 
@@ -314,7 +326,7 @@ function initModal() {
             }
 
             setTimeout(() => {
-                body.classList.remove('unclicable');
+                body.classList.remove('unclickable');
                 page.classList.add('zero-opacity');
             }, MODAL_TRANSITION);
         });
@@ -370,9 +382,9 @@ function initModal() {
     // Close modal
 
     function closeModal() {
-        if (body.classList.contains('unclicable')) return;
+        if (body.classList.contains('unclickable')) return;
 
-        body.classList.add('unclicable');
+        body.classList.add('unclickable');
         page.classList.remove('zero-opacity');
         modal.classList.remove('show-modal');
 
@@ -382,7 +394,7 @@ function initModal() {
 
         setTimeout(() => {
             clearModal();
-            body.classList.remove('unclicable');
+            body.classList.remove('unclickable');
         }, MODAL_TRANSITION);
     }
 
@@ -448,7 +460,7 @@ function initModal() {
         if (
             event.key === 'Escape' &&
             modal.classList.contains('show-modal') &&
-            !body.classList.contains('unclicable')
+            !body.classList.contains('unclickable')
         ) {
             closeModal();
         }
@@ -587,7 +599,7 @@ function initModal() {
     document.addEventListener('keydown', (event) => {
         if (modalImage.classList.contains('fit-size')) return;
         if (!modal.classList.contains('show-modal')) return;
-        if (body.classList.contains('unclicable')) return;
+        if (body.classList.contains('unclickable')) return;
 
         if (event.key === ' ' && document.activeElement === modalImageContainer) {
             event.preventDefault();
@@ -894,20 +906,6 @@ function initLazyIframes() {
 }
 
 initLazyIframes();
-
-// Accessibility navigation
-
-function initSkipNavigation() {
-    const skipNavigation = body.querySelector('.skip-navigation');
-
-    if (!skipNavigation) return;
-
-    skipNavigation.addEventListener('click', () => {
-        document.getElementById('skip').focus();
-    });
-}
-
-initSkipNavigation();
 
 // Top scroll button
 
