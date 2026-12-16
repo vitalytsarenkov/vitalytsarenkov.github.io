@@ -83,43 +83,44 @@ function initMenu() {
 
 initMenu();
 
-// Toggle dark and light modes
+// Mode
 
 function initModeToggle() {
     const modeToggle = body.querySelector('.mode-toggle');
 
     if (!modeToggle) return;
 
-    const modeTransition = getComputedStyle(html).getPropertyValue('--mode-transition');
-    const modeTransitionMs = parseFloat(modeTransition) * 1000;
+    const MODE_TRANSITION = 200;
 
     function setAriaLabel() {
-        if (currentMode === 'dark') {
-            modeToggle.setAttribute('aria-label', 'Change to light mode');
-        } else {
-            modeToggle.setAttribute('aria-label', 'Change to dark mode');
+        const ariaLabel =
+            currentMode === 'dark' ? modeToggle.getAttribute('data-light') : modeToggle.getAttribute('data-dark');
+
+        if (ariaLabel) {
+            modeToggle.setAttribute('aria-label', ariaLabel);
         }
     }
 
     setAriaLabel();
 
     modeToggle.addEventListener('click', () => {
-        let newMode = currentMode === 'dark' ? 'light' : 'dark';
-        let newAriaLabel = newMode === 'dark' ? 'Change to light mode' : 'Change to dark mode';
-
-        modeToggle.setAttribute('aria-label', newAriaLabel);
-        html.setAttribute('data-theme', newMode);
-
-        localStorage.setItem('mode', newMode);
-        currentMode = newMode;
-
+        html.classList.add('change-mode');
         body.classList.add('unclickable');
-        html.classList.toggle('toggle-mode');
+
+        currentMode = currentMode === 'dark' ? 'light' : 'dark';
+
+        html.setAttribute('data-theme', currentMode);
+
+        setAriaLabel();
+
+        try {
+            localStorage.setItem('mode', currentMode);
+        } catch (e) {}
 
         setTimeout(() => {
-            html.classList.toggle('toggle-mode');
+            html.classList.remove('change-mode');
             body.classList.remove('unclickable');
-        }, modeTransitionMs);
+        }, MODE_TRANSITION);
     });
 }
 

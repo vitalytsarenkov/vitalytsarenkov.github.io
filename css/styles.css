@@ -2,11 +2,13 @@
     --header-height: 2.5rem;
     --nav-width: 120px;
 
-    --mode-transition: 0.2s;
     --page-transition: 0.4s;
 
     /* Must match MENU_TRANSITION */
     --menu-transition: 0.2s;
+
+    /* Must match MODE_TRANSITION */
+    --mode-transition: 0.2s;
 
     /* Must match MODAL_TRANSITION */
     --modal-transition: 0.2s;
@@ -430,34 +432,34 @@ body.has-scroll .top-scroll-button {
 
 /* Toggle dark and light modes */
 
-.toggle-mode body,
-.toggle-mode .sidebar {
+.change-mode body,
+.change-mode .sidebar {
     transition: background-color var(--mode-transition) linear;
 }
 
-.toggle-mode .header {
+.change-mode .header {
     transition-property: background-color, border-color;
     transition-duration: var(--mode-transition);
     transition-timing-function: linear;
 }
 
-.toggle-mode path,
-.toggle-mode polygon {
+.change-mode path,
+.change-mode polygon {
     transition: fill var(--mode-transition) linear;
 }
 
-.toggle-mode .plus path {
+.change-mode .plus path {
     transition: stroke var(--mode-transition) linear;
 }
 
-.toggle-mode h1,
-.toggle-mode h2,
-.toggle-mode p,
-.toggle-mode span,
-.toggle-mode time,
-.toggle-mode li,
-.toggle-mode a,
-.toggle-mode button {
+.change-mode h1,
+.change-mode h2,
+.change-mode p,
+.change-mode span,
+.change-mode time,
+.change-mode li,
+.change-mode a,
+.change-mode button {
     transition: color var(--mode-transition) linear;
 }
 

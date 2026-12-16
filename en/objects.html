@@ -1,41 +1,37 @@
 <!doctype html>
 <html lang="en" data-theme="light">
     <head>
-        <script>
-            function calculateMode({ localStorageMode, systemDarkMode }) {
-                if (localStorageMode !== null) {
-                    return localStorageMode;
-                }
-
-                if (systemDarkMode.matches) {
-                    return 'dark';
-                }
-
-                return 'light';
-            }
-
-            const localStorageMode = localStorage.getItem('mode');
-            const systemDarkMode = window.matchMedia('(prefers-color-scheme: dark)');
-
-            let currentMode = calculateMode({
-                localStorageMode,
-                systemDarkMode,
-            });
-
-            document.querySelector('html').setAttribute('data-theme', currentMode);
-        </script>
-
         <meta charset="UTF-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
         <meta name="color-scheme" content="light dark" />
 
+        <script>
+            let currentMode = 'light';
+
+            (function () {
+                let savedMode = null;
+
+                try {
+                    savedMode = localStorage.getItem('mode');
+                } catch (e) {}
+
+                if (savedMode === 'dark' || savedMode === 'light') {
+                    currentMode = savedMode;
+                } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+                    currentMode = 'dark';
+                }
+
+                document.documentElement.setAttribute('data-theme', currentMode);
+            })();
+        </script>
+
         <meta name="author" content="Vitaly Tsarenkov" />
         <meta name="description" content="Vitaly Tsarenkov’s studio objects." />
 
+        <title>Vitaly Tsarenkov — Objects</title>
+
         <link rel="stylesheet" href="/css/styles.css" />
         <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-
-        <title>Vitaly Tsarenkov — Objects</title>
     </head>
 
     <body>
@@ -74,10 +70,16 @@
                         </svg>
                     </button>
                 </div>
-                <button class="mode-toggle" aria-label="">
+                <button
+                    class="mode-toggle"
+                    aria-label="Change mode"
+                    data-light="Change to light mode"
+                    data-dark="Change to dark mode"
+                >
                     <svg
                         class="icon"
-                        aria-label="Switch icon"
+                        aria-hidden="true"
+                        focusable="false"
                         xmlns="http://www.w3.org/2000/svg"
                         width="10"
                         height="10"
