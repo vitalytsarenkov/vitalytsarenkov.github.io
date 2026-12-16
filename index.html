@@ -96,7 +96,7 @@
                     </svg>
                 </button>
             </header>
-            <div class="container zero-opacity">
+            <div class="container">
                 <aside class="sidebar">
                     <nav class="nav">
                         <!--<ul class="lang-switcher" aria-label="Language selection">
@@ -167,7 +167,7 @@
                         </ul>
                     </footer>
                 </aside>
-                <main class="main">
+                <main class="main zero-opacity">
                     <h1>Home</h1>
 
                     <section class="one-item">
@@ -318,18 +318,6 @@
                 <img class="modal-image" aria-label="High resolution image" />
             </div>
         </div>
-
-        <script>
-            document.addEventListener('DOMContentLoaded', () => {
-                const logo = body.querySelector('.logo');
-                logo.focus({
-                    preventScroll: true,
-                });
-                logo.blur();
-                const container = document.body.querySelector('.container');
-                container.classList.remove('zero-opacity');
-            });
-        </script>
 
         <script src="/js/scripts.js"></script>
     </body>

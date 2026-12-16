@@ -1,7 +1,7 @@
 'use strict';
 
-const html = document.querySelector('html');
-const body = document.querySelector('body');
+const html = document.documentElement;
+const body = document.body;
 
 // Menu
 
@@ -838,6 +838,26 @@ function initModal() {
 }
 
 initModal();
+
+// Page transition
+
+function initPageTransition() {
+    const main = body.querySelector('.main');
+
+    if (main) {
+        requestAnimationFrame(() => {
+            main.classList.remove('zero-opacity');
+        });
+    }
+
+    window.addEventListener('pageshow', (event) => {
+        if (event.persisted && document.activeElement && document.activeElement !== body) {
+            document.activeElement.blur();
+        }
+    });
+}
+
+initPageTransition();
 
 // Srcset reload on orientation change
 

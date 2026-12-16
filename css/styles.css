@@ -2,7 +2,7 @@
     --header-height: 2.5rem;
     --nav-width: 120px;
 
-    --page-transition: 0.4s;
+    --page-transition: 0.2s;
 
     /* Must match MENU_TRANSITION */
     --menu-transition: 0.2s;
@@ -278,8 +278,6 @@ td {
     display: flex;
     flex-direction: column;
     flex: 1;
-
-    transition: opacity var(--page-transition);
 }
 
 .sidebar,
@@ -349,6 +347,8 @@ td {
 .main {
     display: flex;
     flex-direction: column;
+
+    transition: opacity var(--page-transition);
 }
 
 .table-main caption {
