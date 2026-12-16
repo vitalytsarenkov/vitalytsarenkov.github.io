@@ -3,20 +3,6 @@
 const html = document.querySelector('html');
 const body = document.querySelector('body');
 
-// Accessibility navigation
-
-function initSkipNavigation() {
-    const skipNavigation = body.querySelector('.skip-navigation');
-
-    if (!skipNavigation) return;
-
-    skipNavigation.addEventListener('click', () => {
-        document.getElementById('skip').focus();
-    });
-}
-
-initSkipNavigation();
-
 // Menu
 
 function initMenu() {
@@ -35,17 +21,18 @@ function initMenu() {
     let isMenuOpen = false;
 
     function updateMenu() {
-        const action = isMenuOpen ? 'add' : 'remove';
-
-        menuOpen.classList[action]('hide-menu-open');
-        menuClose.classList[action]('show-menu-close');
-
-        if (isMenuOpen && sidebarStyle.position === 'fixed') {
+        if (isMenuOpen) {
             html.classList.add('hide-scroll');
             body.addEventListener('touchmove', blockTouchMove, { passive: false });
+
+            menuOpen.classList.add('hide-menu-open');
+            menuClose.classList.add('show-menu-close');
         } else {
             html.classList.remove('hide-scroll');
             body.removeEventListener('touchmove', blockTouchMove);
+
+            menuOpen.classList.remove('hide-menu-open');
+            menuClose.classList.remove('show-menu-close');
         }
     }
 
@@ -906,6 +893,20 @@ function initLazyIframes() {
 }
 
 initLazyIframes();
+
+// Accessibility navigation
+
+function initSkipNavigation() {
+    const skipNavigation = body.querySelector('.skip-navigation');
+
+    if (!skipNavigation) return;
+
+    skipNavigation.addEventListener('click', () => {
+        document.getElementById('skip').focus();
+    });
+}
+
+initSkipNavigation();
 
 // Top scroll button
 
