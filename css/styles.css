@@ -295,10 +295,12 @@ td {
     bottom: 0;
 
     overflow-y: auto;
+    overscroll-behavior: contain;
 
     display: none;
     flex-direction: column;
     justify-content: center;
+    justify-content: safe center;
     align-items: center;
 
     opacity: 0;
@@ -747,7 +749,7 @@ body.unclickable .modal-image-container {
 }
 
 .social-media-icons {
-    margin-top: 2rem;
+    margin-top: 2.05rem;
 }
 
 .social-media-icons li + li {

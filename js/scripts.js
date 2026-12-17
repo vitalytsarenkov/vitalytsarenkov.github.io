@@ -11,7 +11,12 @@ function initMenu() {
     if (!sidebar) return;
 
     const MENU_TRANSITION = 200;
-    const blockTouchMove = (event) => event.preventDefault();
+
+    const blockTouchMove = (event) => {
+        if (!sidebar.contains(event.target) || sidebar.scrollHeight <= sidebar.clientHeight) {
+            event.preventDefault();
+        }
+    };
 
     const menuOpen = body.querySelector('.menu-open');
     const menuClose = body.querySelector('.menu-close');
@@ -39,6 +44,8 @@ function initMenu() {
     function openMenu() {
         body.classList.add('unclickable');
         sidebar.classList.add('show-sidebar');
+
+        sidebar.scrollTop = 0;
 
         isMenuOpen = true;
 
@@ -256,6 +263,7 @@ function initModal() {
     if (!modal) return;
 
     const MODAL_TRANSITION = 200;
+
     const blockTouchMove = (event) => event.preventDefault();
 
     const page = body.querySelector('.page');
