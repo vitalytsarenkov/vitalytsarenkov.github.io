@@ -47,7 +47,8 @@
                 <a class="logo" aria-label="Go to the homepage" href="/">
                     <svg
                         class="icon"
-                        aria-label="Logo icon"
+                        aria-hidden="true"
+                        focusable="false"
                         xmlns="http://www.w3.org/2000/svg"
                         width="7"
                         height="5"
@@ -65,7 +66,8 @@
                     <button class="menu-close" aria-label="Close menu">
                         <svg
                             class="icon"
-                            aria-label="Cross icon"
+                            aria-hidden="true"
+                            focusable="false"
                             xmlns="http://www.w3.org/2000/svg"
                             width="10"
                             height="10"
@@ -98,12 +100,12 @@
             </header>
             <div class="container">
                 <aside class="sidebar">
-                    <nav class="nav">
-                        <!--<ul class="lang-switcher" aria-label="Language selection">
-    <li><a class="lang-active" aria-label="Current language: English">EN</a></li>
-    <li><a href="/ru/" hreflang="ru" lang="ru" aria-label="Russian version">RU</a></li>
-</ul>-->
-                        <ul class="menu" aria-label="Main menu">
+                    <nav class="nav" aria-label="Main menu">
+                        <!-- <ul class="lang-switcher">
+                            <li><a class="lang-active" aria-label="Current language: English">EN</a></li>
+                            <li><a href="/ru/" hreflang="ru" lang="ru" aria-label="Russian version">RU</a></li>
+                        </ul> -->
+                        <ul class="menu">
                             <li class="section-end current-page"><a aria-current="page">home</a></li>
                             <li><a href="/en/paintings.html">paintings</a></li>
                             <li><a href="/en/murals.html">murals</a></li>
@@ -116,7 +118,7 @@
                             <li><a href="/en/contact.html">contact</a></li>
                         </ul>
                     </nav>
-                    <footer class="social-media-icons" aria-label="Social media">
+                    <footer class="social-media-icons">
                         <ul>
                             <li>
                                 <a
@@ -129,6 +131,7 @@
                                     <svg
                                         class="icon"
                                         aria-hidden="true"
+                                        focusable="false"
                                         xmlns="http://www.w3.org/2000/svg"
                                         width="10"
                                         height="10"
@@ -152,6 +155,7 @@
                                     <svg
                                         class="icon"
                                         aria-hidden="true"
+                                        focusable="false"
                                         xmlns="http://www.w3.org/2000/svg"
                                         width="10"
                                         height="10"
@@ -242,7 +246,8 @@
                     <button class="top-scroll-button" aria-label="Scroll to the top">
                         <svg
                             class="icon"
-                            aria-label="Top arrow icon"
+                            aria-hidden="true"
+                            focusable="false"
                             xmlns="http://www.w3.org/2000/svg"
                             width="10"
                             height="10"
@@ -272,7 +277,8 @@
                 <button class="modal-close" aria-label="Close image">
                     <svg
                         class="icon"
-                        aria-label="Cross icon"
+                        aria-hidden="true"
+                        focusable="false"
                         xmlns="http://www.w3.org/2000/svg"
                         width="10"
                         height="10"
@@ -287,7 +293,8 @@
                     <button class="zoom-out" aria-label="Zoom out">
                         <svg
                             class="icon"
-                            aria-label="Minus icon"
+                            aria-hidden="true"
+                            focusable="false"
                             xmlns="http://www.w3.org/2000/svg"
                             width="10"
                             height="10"
@@ -299,7 +306,8 @@
                     <button class="zoom-in" aria-label="Zoom in">
                         <svg
                             class="icon"
-                            aria-label="Plus icon"
+                            aria-hidden="true"
+                            focusable="false"
                             xmlns="http://www.w3.org/2000/svg"
                             width="10"
                             height="10"
@@ -315,7 +323,7 @@
                     <span class="loading-text" aria-live="polite">loading</span
                     ><span class="loading-dots" aria-hidden="true"></span>
                 </div>
-                <img class="modal-image" aria-label="High resolution image" />
+                <img class="modal-image" alt="High resolution image" />
             </div>
         </div>
 

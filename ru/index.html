@@ -47,7 +47,8 @@
                 <a class="logo" aria-label="На главную" href="/ru/">
                     <svg
                         class="icon"
-                        aria-label="Иконка логотипа"
+                        aria-hidden="true"
+                        focusable="false"
                         xmlns="http://www.w3.org/2000/svg"
                         width="7"
                         height="5"
@@ -65,7 +66,8 @@
                     <button class="menu-close" aria-label="Закрыть меню">
                         <svg
                             class="icon"
-                            aria-label="Иконка крестика"
+                            aria-hidden="true"
+                            focusable="false"
                             xmlns="http://www.w3.org/2000/svg"
                             width="10"
                             height="10"
@@ -98,8 +100,8 @@
             </header>
             <div class="container">
                 <aside class="sidebar">
-                    <nav class="nav">
-                        <ul class="lang-switcher" aria-label="Выбор языка">
+                    <nav class="nav" aria-label="Основное меню">
+                        <ul class="lang-switcher">
                             <li>
                                 <a href="/" hreflang="en" lang="en" aria-label="Английская версия">EN</a>
                             </li>
@@ -107,7 +109,7 @@
                                 <a class="lang-active" aria-label="Текущий язык: Русский">RU</a>
                             </li>
                         </ul>
-                        <ul class="menu" aria-label="Основное меню">
+                        <ul class="menu">
                             <li class="section-end current-page"><a aria-current="page">главная</a></li>
                             <li><a href="/ru/paintings.html">картины</a></li>
                             <li><a href="/ru/murals.html">муралы</a></li>
@@ -120,7 +122,7 @@
                             <li><a href="/ru/contact.html">контакт</a></li>
                         </ul>
                     </nav>
-                    <footer class="social-media-icons" aria-label="Социальные сети">
+                    <footer class="social-media-icons">
                         <ul>
                             <li>
                                 <a
@@ -133,6 +135,7 @@
                                     <svg
                                         class="icon"
                                         aria-hidden="true"
+                                        focusable="false"
                                         xmlns="http://www.w3.org/2000/svg"
                                         width="10"
                                         height="10"
@@ -156,6 +159,7 @@
                                     <svg
                                         class="icon"
                                         aria-hidden="true"
+                                        focusable="false"
                                         xmlns="http://www.w3.org/2000/svg"
                                         width="10"
                                         height="10"
@@ -246,7 +250,8 @@
                     <button class="top-scroll-button" aria-label="Прокрутить наверх">
                         <svg
                             class="icon"
-                            aria-label="Иконка стрелки вверх"
+                            aria-hidden="true"
+                            focusable="false"
                             xmlns="http://www.w3.org/2000/svg"
                             width="10"
                             height="10"
@@ -276,7 +281,8 @@
                 <button class="modal-close" aria-label="Закрыть изображение">
                     <svg
                         class="icon"
-                        aria-label="Иконка крестика"
+                        aria-hidden="true"
+                        focusable="false"
                         xmlns="http://www.w3.org/2000/svg"
                         width="10"
                         height="10"
@@ -291,7 +297,8 @@
                     <button class="zoom-out" aria-label="Уменьшить">
                         <svg
                             class="icon"
-                            aria-label="Иконка минуса"
+                            aria-hidden="true"
+                            focusable="false"
                             xmlns="http://www.w3.org/2000/svg"
                             width="10"
                             height="10"
@@ -303,7 +310,8 @@
                     <button class="zoom-in" aria-label="Увеличить">
                         <svg
                             class="icon"
-                            aria-label="Иконка плюса"
+                            aria-hidden="true"
+                            focusable="false"
                             xmlns="http://www.w3.org/2000/svg"
                             width="10"
                             height="10"
@@ -319,7 +327,7 @@
                     <span class="loading-text" aria-live="polite">загрузка</span
                     ><span class="loading-dots" aria-hidden="true"></span>
                 </div>
-                <img class="modal-image" aria-label="Изображение в высоком разрешении" />
+                <img class="modal-image" alt="Изображение в высоком разрешении" />
             </div>
         </div>
 
