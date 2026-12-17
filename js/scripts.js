@@ -36,7 +36,7 @@ function initMenu() {
         }
     }
 
-    menuOpen.addEventListener('click', () => {
+    function openMenu() {
         body.classList.add('unclickable');
         sidebar.classList.add('show-sidebar');
 
@@ -53,9 +53,9 @@ function initMenu() {
         setTimeout(() => {
             body.classList.remove('unclickable');
         }, MENU_TRANSITION);
-    });
+    }
 
-    menuClose.addEventListener('click', () => {
+    function closeMenu() {
         body.classList.add('unclickable');
         sidebar.classList.remove('full-opacity');
 
@@ -67,16 +67,36 @@ function initMenu() {
             body.classList.remove('unclickable');
             sidebar.classList.remove('show-sidebar');
         }, MENU_TRANSITION);
+    }
+
+    function resetMenu() {
+        sidebar.classList.remove('show-sidebar');
+        sidebar.classList.remove('full-opacity');
+
+        isMenuOpen = false;
+
+        updateMenu();
+    }
+
+    menuOpen.addEventListener('click', openMenu);
+
+    menuClose.addEventListener('click', closeMenu);
+
+    document.addEventListener('keydown', (event) => {
+        if (isMenuOpen && event.key === 'Escape') {
+            closeMenu();
+        }
     });
 
     window.addEventListener('resize', () => {
         if (isMenuOpen && sidebarStyle.position !== 'fixed') {
-            sidebar.classList.remove('show-sidebar');
-            sidebar.classList.remove('full-opacity');
+            resetMenu();
+        }
+    });
 
-            isMenuOpen = false;
-
-            updateMenu();
+    window.addEventListener('pageshow', (event) => {
+        if (event.persisted && isMenuOpen) {
+            resetMenu();
         }
     });
 }
