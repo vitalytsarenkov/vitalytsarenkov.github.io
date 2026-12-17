@@ -713,13 +713,11 @@ body.unclickable .modal-image-container {
 /* 404 */
 
 .four-zero-four {
-    position: fixed;
-    top: 0;
-    right: 0;
-    bottom: 0;
-    left: 0;
-
     display: flex;
+
+    width: 100%;
+    min-height: 100vh;
+    min-height: 100dvh;
 
     padding: 1rem;
 }
