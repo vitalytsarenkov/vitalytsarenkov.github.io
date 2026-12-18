@@ -943,6 +943,118 @@ function initLazyIframes() {
 
 initLazyIframes();
 
+// Iframe background sound
+
+function initIframeBackgroundSound() {
+    const iframes = body.querySelectorAll('iframe[data-background-sound]');
+
+    if (!iframes.length) return;
+
+    const FADE_DURATION = 1500;
+    const frameStates = new WeakMap();
+
+    function fadeSound(iframe, isMuted, immediate = false) {
+        const frameWindow = iframe.contentWindow;
+
+        if (!frameWindow || !frameWindow.createjs || !frameWindow.createjs.Sound) return;
+
+        const sound = frameWindow.createjs.Sound;
+        let state = frameStates.get(iframe);
+
+        if (!state) {
+            state = { targetMuted: false, rafId: null };
+            frameStates.set(iframe, state);
+        }
+
+        if (state.targetMuted === isMuted && !state.rafId) return;
+
+        state.targetMuted = isMuted;
+
+        if (state.rafId) {
+            cancelAnimationFrame(state.rafId);
+            state.rafId = null;
+        }
+
+        const targetVolume = isMuted ? 0 : 1;
+
+        if (immediate) {
+            sound.volume = targetVolume;
+            sound.muted = isMuted;
+            return;
+        }
+
+        const startVolume = sound.muted ? 0 : sound.volume;
+
+        if (startVolume === targetVolume) {
+            sound.muted = isMuted;
+            return;
+        }
+
+        if (!isMuted) {
+            sound.muted = false;
+        }
+
+        const startTime = performance.now();
+
+        function step(now) {
+            const elapsed = now - startTime;
+            const progress = Math.min(elapsed / FADE_DURATION, 1);
+
+            sound.volume = startVolume + (targetVolume - startVolume) * progress;
+
+            if (progress < 1) {
+                state.rafId = requestAnimationFrame(step);
+            } else {
+                sound.volume = targetVolume;
+                sound.muted = isMuted;
+                state.rafId = null;
+            }
+        }
+
+        state.rafId = requestAnimationFrame(step);
+    }
+
+    function bindFrameEvents(iframe) {
+        const frameWindow = iframe.contentWindow;
+
+        if (!frameWindow) return;
+
+        const onActivate = () => {
+            iframes.forEach((otherIframe) => {
+                fadeSound(otherIframe, otherIframe !== iframe, false);
+            });
+        };
+
+        frameWindow.addEventListener('mousedown', onActivate);
+        frameWindow.addEventListener('touchstart', onActivate, { passive: true });
+    }
+
+    iframes.forEach((iframe) => {
+        if (iframe.src && iframe.contentDocument && iframe.contentDocument.readyState === 'complete') {
+            bindFrameEvents(iframe);
+        } else {
+            iframe.addEventListener('load', () => bindFrameEvents(iframe));
+        }
+    });
+
+    const onDeactivate = (immediate = false) => {
+        iframes.forEach((iframe) => {
+            fadeSound(iframe, true, immediate);
+        });
+    };
+
+    document.addEventListener('mousedown', () => onDeactivate(false));
+    document.addEventListener('touchstart', () => onDeactivate(false), { passive: true });
+
+    document.addEventListener('visibilitychange', () => {
+        if (document.hidden) {
+            onDeactivate(true);
+        }
+    });
+}
+
+initIframeBackgroundSound();
+
 // Accessibility navigation
 
 function initSkipNavigation() {
