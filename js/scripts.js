@@ -1045,6 +1045,18 @@ function initIframeBackgroundSound() {
 
     document.addEventListener('mousedown', () => onDeactivate(false));
     document.addEventListener('touchstart', () => onDeactivate(false), { passive: true });
+    document.addEventListener('focusin', () => onDeactivate(false));
+    document.addEventListener('play', () => onDeactivate(false), true);
+
+    window.addEventListener('blur', () => {
+        if (
+            document.activeElement &&
+            document.activeElement.tagName === 'IFRAME' &&
+            !document.activeElement.hasAttribute('data-background-sound')
+        ) {
+            onDeactivate(false);
+        }
+    });
 
     document.addEventListener('visibilitychange', () => {
         if (document.hidden) {
