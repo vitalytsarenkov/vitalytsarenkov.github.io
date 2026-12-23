@@ -1081,6 +1081,66 @@ function initSkipNavigation() {
 
 initSkipNavigation();
 
+// Back links
+
+function initBackLinks() {
+    const backLinks = body.querySelectorAll('.back-link a');
+    const learnMoreLinks = body.querySelectorAll('.learn-more-link a');
+
+    if (!backLinks.length && !learnMoreLinks.length) return;
+
+    if (backLinks.length && document.referrer) {
+        const referrerUrl = new URL(document.referrer);
+
+        backLinks.forEach((link) => {
+            link.addEventListener('click', (event) => {
+                if (
+                    event.defaultPrevented ||
+                    event.button !== 0 ||
+                    event.metaKey ||
+                    event.ctrlKey ||
+                    event.shiftKey ||
+                    event.altKey
+                ) {
+                    return;
+                }
+
+                const targetUrl = new URL(link.href);
+
+                if (referrerUrl.origin === targetUrl.origin && referrerUrl.pathname === targetUrl.pathname) {
+                    event.preventDefault();
+
+                    if (link.matches(':focus-visible')) {
+                        sessionStorage.setItem('returnFocusPath', window.location.pathname);
+                    }
+
+                    history.back();
+                }
+            });
+        });
+    }
+
+    if (learnMoreLinks.length) {
+        window.addEventListener('pageshow', () => {
+            const returnFocusPath = sessionStorage.getItem('returnFocusPath');
+
+            if (!returnFocusPath) return;
+
+            sessionStorage.removeItem('returnFocusPath');
+
+            const linkToFocus = Array.from(learnMoreLinks).find(
+                (link) => new URL(link.href).pathname === returnFocusPath,
+            );
+
+            if (linkToFocus) {
+                linkToFocus.focus({ preventScroll: true });
+            }
+        });
+    }
+}
+
+initBackLinks();
+
 // Top scroll button
 
 function initScrollTopButton() {
