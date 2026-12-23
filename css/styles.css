@@ -65,8 +65,10 @@ sup,
 h1,
 .menu-open,
 .lang-switcher,
+.back-link,
 .carousel-link,
 .one-item-link,
+.one-item-note,
 .download-link,
 .footer p,
 .four-zero-four a {
@@ -114,6 +116,9 @@ html {
     scroll-behavior: smooth;
 
     overflow-y: scroll;
+
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
 }
 
 @supports (scrollbar-gutter: stable) {
@@ -196,6 +201,7 @@ iframe {
 
 figcaption {
     font-size: 0.9rem;
+    max-height: 100%;
 }
 
 address a {
@@ -366,6 +372,18 @@ td {
     width: 100%;
 }
 
+.main > .back-link:first-child {
+    height: 1.25rem;
+    display: flex;
+    align-items: flex-end;
+
+    padding-bottom: 0.05rem;
+}
+
+.back-link {
+    max-height: 100%;
+}
+
 .plus {
     align-self: center;
 
@@ -405,6 +423,7 @@ body.has-scroll .top-scroll-button {
 
 .footer p {
     font-size: 0.75rem;
+    max-height: 100%;
 }
 
 /* Toggle menu */
@@ -479,6 +498,12 @@ li {
     flex-direction: column;
 }
 
+.one-item h1,
+.one-item h2 {
+    line-height: 1.5;
+    font-size: 1rem;
+}
+
 /* Carousel */
 
 .carousel,
@@ -508,6 +533,7 @@ li {
 
 .carousel-position {
     font-size: 0.75rem;
+    max-height: 100%;
 }
 
 .carousel-content li,
@@ -526,11 +552,14 @@ li {
 
 /* Links */
 
+.back-link,
 .carousel-link,
 .one-item-link,
+.one-item-note,
 .download-link,
 .four-zero-four {
     font-size: 0.75rem;
+    max-height: 100%;
 }
 
 .social-media {
@@ -630,6 +659,7 @@ body.unclickable .modal-image-container {
 
 .modal-loading {
     font-size: 0.75rem;
+    max-height: 100%;
 
     display: none;
 
@@ -782,12 +812,20 @@ body.unclickable .modal-image-container {
 }
 
 .menu > .section-end + li,
-.text-main > p + p,
+.text-block > p + p,
 .table-main > tbody tr > td:last-child > ul > li + li,
 .list-main > h2 + ul,
 .carousel-description > p + p,
 .one-item-description > p + p {
     margin-top: 1.5em;
+}
+
+.one-item > .one-item-container + .one-item-container {
+    margin-top: 4.9rem;
+}
+
+.one-item > .text-block {
+    margin-top: 4.5rem;
 }
 
 .carousel-container > div + figcaption {
@@ -808,7 +846,8 @@ body.unclickable .modal-image-container {
 }
 
 .carousel-link,
-.one-item-link {
+.one-item-link,
+.one-item-note {
     margin-top: 1.5rem;
 }
 
@@ -920,6 +959,11 @@ body.unclickable .modal-image-container {
         justify-content: space-between;
     }
 
+    .plus {
+        position: relative;
+        left: -25%;
+    }
+
     /* Carousel */
 
     .carousel-box,
@@ -977,7 +1021,8 @@ body.unclickable .modal-image-container {
     }
 
     .carousel-link,
-    .one-item-link {
+    .one-item-link,
+    .one-item-note {
         margin-top: 1.3rem;
     }
 

@@ -812,7 +812,7 @@ body.unclicable .modal-image-container {
 }
 
 .menu > .section-end + li,
-.text-main > p + p,
+.text-block > p + p,
 .table-main > tbody tr > td:last-child > ul > li + li,
 .list-main > h2 + ul,
 .carousel-description > p + p,
