@@ -506,6 +506,29 @@ li {
     font-size: 1rem;
 }
 
+/* Image box */
+
+.img-box {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+
+    width: 100%;
+}
+
+.img-box > * {
+    width: 100%;
+    height: auto;
+}
+
+.img-box > * + * {
+    margin-top: 1rem;
+}
+
+.one-item > .text-block + .img-box {
+    margin-top: 4.65rem;
+}
+
 /* Carousel */
 
 .carousel,
@@ -822,12 +845,28 @@ body.unclickable .modal-image-container {
     margin-top: 1.5em;
 }
 
+.one-item > h1 + .one-item-container,
+.one-item > h2 + .one-item-container {
+    margin-top: 1.7rem;
+}
+
 .one-item > .one-item-container + .one-item-container {
     margin-top: 5rem;
 }
 
-.one-item > .text-block {
-    margin-top: 4.5rem;
+.main > .one-item + .text-block,
+.one-item > .one-item-container + .text-block {
+    margin-top: 4.45rem;
+}
+
+.main > .text-block + .download-link,
+.main > .list-main + .download-link,
+.main > .one-item + .back-link {
+    margin-top: 4.45rem;
+}
+
+.main > .has-img-box + .back-link {
+    margin-top: 4.75rem;
 }
 
 .carousel-container > div + figcaption {
@@ -964,6 +1003,23 @@ body.unclickable .modal-image-container {
     .plus {
         position: relative;
         left: -25%;
+    }
+
+    /* Image box */
+
+    .img-box {
+        flex-direction: row;
+    }
+
+    .img-box > * {
+        flex: 1 1 0;
+        min-width: 0;
+        width: auto;
+    }
+
+    .img-box > * + * {
+        margin-top: 0;
+        margin-left: 1rem;
     }
 
     /* Carousel */
