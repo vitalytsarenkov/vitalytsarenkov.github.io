@@ -135,6 +135,8 @@ body {
 
     color: var(--text-color);
     background-color: var(--page-color);
+
+    overflow-wrap: break-word;
 }
 
 h1 {
@@ -821,7 +823,7 @@ body.unclickable .modal-image-container {
 }
 
 .one-item > .one-item-container + .one-item-container {
-    margin-top: 4.9rem;
+    margin-top: 5rem;
 }
 
 .one-item > .text-block {
