@@ -874,7 +874,7 @@ body.unclickable .modal-image-container {
 }
 
 .one-item-container > div + figcaption {
-    margin-top: 1.5rem;
+    margin-top: 1.6rem;
 }
 
 .carousel-navigation > * + * {
@@ -889,7 +889,7 @@ body.unclickable .modal-image-container {
 .carousel-link,
 .one-item-link,
 .one-item-note {
-    margin-top: 1.5rem;
+    margin-top: 1.6rem;
 }
 
 .carousel.has-link > .carousel-description,
