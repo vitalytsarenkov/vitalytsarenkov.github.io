@@ -1019,7 +1019,12 @@ body.unclickable .modal-image-container {
 
     .img-box > * + * {
         margin-top: 0;
-        margin-left: 1rem;
+        margin-left: 2rem;
+    }
+
+    .ratio-3-2 > * {
+        aspect-ratio: 380 / 254;
+        object-fit: cover;
     }
 
     /* Carousel */
