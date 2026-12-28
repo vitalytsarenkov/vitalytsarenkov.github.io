@@ -946,19 +946,19 @@ initLazyIframes();
 // Iframe background sound
 
 function initIframeBackgroundSound() {
-    const iframes = body.querySelectorAll('iframe[data-background-sound]');
+    const soundIframes = body.querySelectorAll('iframe[data-background-sound]');
 
-    if (!iframes.length) return;
+    if (!soundIframes.length) return;
 
-    const FADE_DURATION = 1500;
+    const allIframes = body.querySelectorAll('iframe');
+    const FADE_DURATION = 750;
     const frameStates = new WeakMap();
 
     function fadeSound(iframe, isMuted, immediate = false) {
-        const frameWindow = iframe.contentWindow;
+        const sound = iframe.contentWindow?.createjs?.Sound;
 
-        if (!frameWindow || !frameWindow.createjs || !frameWindow.createjs.Sound) return;
+        if (!sound) return;
 
-        const sound = frameWindow.createjs.Sound;
         let state = frameStates.get(iframe);
 
         if (!state) {
@@ -997,8 +997,7 @@ function initIframeBackgroundSound() {
         const startTime = performance.now();
 
         function step(now) {
-            const elapsed = now - startTime;
-            const progress = Math.min(elapsed / FADE_DURATION, 1);
+            const progress = Math.min((now - startTime) / FADE_DURATION, 1);
 
             sound.volume = startVolume + (targetVolume - startVolume) * progress;
 
@@ -1014,54 +1013,45 @@ function initIframeBackgroundSound() {
         state.rafId = requestAnimationFrame(step);
     }
 
+    const muteAll = (immediate = false) => {
+        soundIframes.forEach((iframe) => fadeSound(iframe, true, immediate));
+    };
+
     function bindFrameEvents(iframe) {
         const frameWindow = iframe.contentWindow;
 
         if (!frameWindow) return;
 
-        const onActivate = () => {
-            iframes.forEach((otherIframe) => {
-                fadeSound(otherIframe, otherIframe !== iframe, false);
-            });
+        const isSoundIframe = iframe.hasAttribute('data-background-sound');
+
+        const onInteract = () => {
+            if (isSoundIframe) {
+                soundIframes.forEach((otherIframe) => {
+                    fadeSound(otherIframe, otherIframe !== iframe, false);
+                });
+            } else {
+                muteAll(false);
+            }
         };
 
-        frameWindow.addEventListener('mousedown', onActivate);
-        frameWindow.addEventListener('touchstart', onActivate, { passive: true });
+        try {
+            frameWindow.addEventListener('mousedown', onInteract);
+            frameWindow.addEventListener('touchstart', onInteract, { passive: true });
+        } catch (e) {}
     }
 
-    iframes.forEach((iframe) => {
-        if (iframe.src && iframe.contentDocument && iframe.contentDocument.readyState === 'complete') {
-            bindFrameEvents(iframe);
-        } else {
-            iframe.addEventListener('load', () => bindFrameEvents(iframe));
-        }
+    allIframes.forEach((iframe) => {
+        bindFrameEvents(iframe);
+        iframe.addEventListener('load', () => bindFrameEvents(iframe));
     });
 
-    const onDeactivate = (immediate = false) => {
-        iframes.forEach((iframe) => {
-            fadeSound(iframe, true, immediate);
-        });
-    };
-
-    document.addEventListener('mousedown', () => onDeactivate(false));
-    document.addEventListener('touchstart', () => onDeactivate(false), { passive: true });
-    document.addEventListener('focusin', () => onDeactivate(false));
-    document.addEventListener('play', () => onDeactivate(false), true);
-
-    window.addEventListener('blur', () => {
-        if (
-            document.activeElement &&
-            document.activeElement.tagName === 'IFRAME' &&
-            !document.activeElement.hasAttribute('data-background-sound')
-        ) {
-            onDeactivate(false);
-        }
-    });
+    document.addEventListener('mousedown', () => muteAll(false));
+    document.addEventListener('touchstart', () => muteAll(false), { passive: true });
+    document.addEventListener('focusin', () => muteAll(false));
+    document.addEventListener('play', () => muteAll(false), true);
 
     document.addEventListener('visibilitychange', () => {
-        if (document.hidden) {
-            onDeactivate(true);
-        }
+        if (document.hidden) muteAll(true);
     });
 }
 
