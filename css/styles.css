@@ -526,7 +526,7 @@ li {
 }
 
 .one-item > .text-block + .img-box {
-    margin-top: 4.65rem;
+    margin-top: 4.7rem;
 }
 
 /* Carousel */
@@ -816,20 +816,26 @@ body.unclickable .modal-image-container {
 }
 
 .main > *:first-child {
-    margin-top: 0.75rem;
+    margin-top: 0.6rem;
 }
 
 .main > * + * {
     margin-top: 4.5rem;
 }
 
-.main > * + .plus,
-.main > .plus + *,
+.main > .one-item + .plus,
 .main > * + .top-scroll-button {
-    margin-top: 3.5rem;
+    margin-top: 4rem;
 }
 
-.main > *:first-child + *,
+.main > .plus + .one-item {
+    margin-top: 3.65rem;
+}
+
+.main > *:first-child + * {
+    margin-top: 1.4rem;
+}
+
 .main > h2 + *,
 .carousel > * + *,
 .one-item > * + * {
@@ -902,7 +908,7 @@ body.unclickable .modal-image-container {
 }
 
 .main > .top-scroll-button {
-    margin-bottom: 1.5rem;
+    margin-bottom: 1.9rem;
 }
 
 .four-zero-four a {
@@ -1070,11 +1076,11 @@ body.unclickable .modal-image-container {
     }
 
     .nav {
-        margin-top: calc(0.75rem + 1.25rem + 1.5rem);
+        margin-top: calc(0.6rem + 1.25rem + 1.4rem);
     }
 
     /*.nav {
-        margin-top: calc(0.75rem + 1.25rem + 1.5rem + 0.25rem);
+        margin-top: calc(0.6rem + 1.25rem + 1.4rem + 0.25rem);
     }*/
 
     .carousel-container > div + figcaption,
