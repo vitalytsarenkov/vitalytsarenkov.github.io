@@ -460,6 +460,9 @@ function initModal() {
         imageWidth = 0;
         imageHeight = 0;
 
+        swipeStartX = null;
+        swipeStartY = null;
+
         mouseStartX = 0;
         mouseStartY = 0;
 
@@ -481,6 +484,53 @@ function initModal() {
             closeModal();
         }
     });
+
+    let swipeStartX = null;
+    let swipeStartY = null;
+
+    modalImageContainer.addEventListener(
+        'touchstart',
+        (event) => {
+            if (modalImage.classList.contains('fit-content')) return;
+            if (event.touches.length !== 1) return;
+
+            swipeStartX = event.touches[0].clientX;
+            swipeStartY = event.touches[0].clientY;
+        },
+        { passive: true },
+    );
+
+    modalImageContainer.addEventListener(
+        'touchmove',
+        (event) => {
+            if (event.touches.length > 1) {
+                swipeStartX = null;
+                swipeStartY = null;
+            }
+        },
+        { passive: true },
+    );
+
+    modalImageContainer.addEventListener(
+        'touchend',
+        (event) => {
+            if (swipeStartX === null || swipeStartY === null) return;
+
+            const swipeEndX = event.changedTouches[0].clientX;
+            const swipeEndY = event.changedTouches[0].clientY;
+
+            const distanceX = Math.abs(swipeStartX - swipeEndX);
+            const distanceY = swipeStartY - swipeEndY;
+
+            if (distanceY > distanceX && distanceY > 50) {
+                closeModal();
+            }
+
+            swipeStartX = null;
+            swipeStartY = null;
+        },
+        { passive: true },
+    );
 
     // Pan modal
 
