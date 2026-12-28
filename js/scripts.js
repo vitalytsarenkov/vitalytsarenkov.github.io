@@ -484,52 +484,48 @@ function initModal() {
 
     // Pan modal
 
-    function panModal() {
-        let isPanning = false;
+    let isPanning = false;
 
-        let startX = 0;
-        let startY = 0;
+    let panStartX = 0;
+    let panStartY = 0;
 
-        const panStart = (event) => {
-            if (!modalImage.classList.contains('fit-content')) return;
-            if ((event.pointerType !== 'mouse' && event.pointerType !== 'pen') || event.button !== 0) return;
+    function panStart(event) {
+        if (!modalImage.classList.contains('fit-content')) return;
+        if ((event.pointerType !== 'mouse' && event.pointerType !== 'pen') || event.button !== 0) return;
 
-            event.preventDefault();
+        event.preventDefault();
 
-            isPanning = true;
+        isPanning = true;
 
-            startX = modalImageContainer.scrollLeft + event.clientX;
-            startY = modalImageContainer.scrollTop + event.clientY;
+        panStartX = modalImageContainer.scrollLeft + event.clientX;
+        panStartY = modalImageContainer.scrollTop + event.clientY;
 
-            window.addEventListener('pointermove', panMove);
-            window.addEventListener('pointerup', panEnd);
-            window.addEventListener('pointercancel', panEnd);
-        };
-
-        const panMove = (event) => {
-            if (!isPanning) return;
-
-            modalImage.classList.add('grabbing');
-
-            modalImageContainer.scrollTo(startX - event.clientX, startY - event.clientY);
-        };
-
-        const panEnd = () => {
-            isPanning = false;
-
-            modalImage.classList.remove('grabbing');
-
-            window.removeEventListener('pointermove', panMove);
-            window.removeEventListener('pointerup', panEnd);
-            window.removeEventListener('pointercancel', panEnd);
-
-            getModalScroll();
-        };
-
-        modalImage.addEventListener('pointerdown', panStart);
+        window.addEventListener('pointermove', panMove);
+        window.addEventListener('pointerup', panEnd);
+        window.addEventListener('pointercancel', panEnd);
     }
 
-    panModal();
+    function panMove(event) {
+        if (!isPanning) return;
+
+        modalImage.classList.add('grabbing');
+
+        modalImageContainer.scrollTo(panStartX - event.clientX, panStartY - event.clientY);
+    }
+
+    function panEnd() {
+        isPanning = false;
+
+        modalImage.classList.remove('grabbing');
+
+        window.removeEventListener('pointermove', panMove);
+        window.removeEventListener('pointerup', panEnd);
+        window.removeEventListener('pointercancel', panEnd);
+
+        getModalScroll();
+    }
+
+    modalImage.addEventListener('pointerdown', panStart);
 
     // Zoom modal
 
