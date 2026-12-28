@@ -486,7 +486,6 @@ function initModal() {
 
     function panModal() {
         let isPanning = false;
-        let isDragging = false;
 
         let startX = 0;
         let startY = 0;
@@ -498,7 +497,6 @@ function initModal() {
             event.preventDefault();
 
             isPanning = true;
-            isDragging = false;
 
             startX = modalImageContainer.scrollLeft + event.clientX;
             startY = modalImageContainer.scrollTop + event.clientY;
@@ -511,8 +509,6 @@ function initModal() {
         const panMove = (event) => {
             if (!isPanning) return;
 
-            isDragging = true;
-
             modalImage.classList.add('grabbing');
 
             modalImageContainer.scrollTo(startX - event.clientX, startY - event.clientY);
@@ -520,7 +516,6 @@ function initModal() {
 
         const panEnd = () => {
             isPanning = false;
-            isDragging = false;
 
             modalImage.classList.remove('grabbing');
 
@@ -715,8 +710,8 @@ function initModal() {
         const percentX = centerX / imageWidth;
         const percentY = centerY / imageHeight;
 
-        let targetLeft = imageWidth * percentX - modalWidthAfter / 2;
-        let targetTop = imageHeight * percentY - modalHeightAfter / 2;
+        const targetLeft = imageWidth * percentX - modalWidthAfter / 2;
+        const targetTop = imageHeight * percentY - modalHeightAfter / 2;
 
         modalScrollLeft = Math.round(Math.max(0, Math.min(targetLeft, maxScrollLeft)));
         modalScrollTop = Math.round(Math.max(0, Math.min(targetTop, maxScrollTop)));
@@ -736,7 +731,7 @@ function initModal() {
 
     let rafId = null;
 
-    const modalObserver = new ResizeObserver((_) => {
+    const modalObserver = new ResizeObserver(() => {
         if (!modal.classList.contains('show-modal')) return;
 
         const currentWindowWidth = window.innerWidth;
