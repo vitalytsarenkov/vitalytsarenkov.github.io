@@ -67,8 +67,8 @@ h1,
 .lang-switcher,
 .back-link,
 .carousel-link,
-.one-item-link,
-.one-item-note,
+.media-link,
+.media-note,
 .download-link,
 .footer p,
 .four-zero-four a {
@@ -493,13 +493,13 @@ li {
 
 /* One item */
 
-.one-item {
+.media {
     display: flex;
     flex-direction: column;
 }
 
-.one-item h1,
-.one-item h2 {
+.media h1,
+.media h2 {
     line-height: 1.4;
     font-size: 1rem;
 }
@@ -523,20 +523,20 @@ li {
     margin-top: 1rem;
 }
 
-.one-item > .text-block + .img-box {
+.media > .text-block + .img-box {
     margin-top: 4.75rem;
 }
 
 /* Carousel */
 
 .carousel,
-.one-item {
+.media {
     display: flex;
     flex-direction: column;
 }
 
 .carousel-container,
-.one-item-container {
+.media-container {
     display: flex;
     flex-direction: column;
 }
@@ -577,8 +577,8 @@ li {
 
 .back-link,
 .carousel-link,
-.one-item-link,
-.one-item-note,
+.media-link,
+.media-note,
 .download-link,
 .four-zero-four {
     font-size: 0.75rem;
@@ -834,12 +834,12 @@ body.unclickable .modal-image-container {
     margin-top: 4.2rem;
 }
 
-.main > .one-item + .plus,
+.main > .media + .plus,
 .main > * + .top-scroll-button {
     margin-top: 4rem;
 }
 
-.main > .plus + .one-item {
+.main > .plus + .media {
     margin-top: 3.7rem;
 }
 
@@ -849,7 +849,7 @@ body.unclickable .modal-image-container {
 
 .main > h2 + *,
 .carousel > * + *,
-.one-item > * + * {
+.media > * + * {
     margin-top: 1.4rem;
 }
 
@@ -858,27 +858,27 @@ body.unclickable .modal-image-container {
 .table-main > tbody tr > td:last-child > ul > li + li,
 .list-main > h2 + ul,
 .carousel-description > p + p,
-.one-item-description > p + p {
+.media-description > p + p {
     margin-top: 1.4em;
 }
 
-.one-item > h1 + .one-item-container,
-.one-item > h2 + .one-item-container {
+.media > h1 + .media-container,
+.media > h2 + .media-container {
     margin-top: 1.75rem;
 }
 
-.one-item > .one-item-container + .one-item-container {
+.media > .media-container + .media-container {
     margin-top: 5rem;
 }
 
-.main > .one-item + .text-block,
-.one-item > .one-item-container + .text-block {
+.main > .media + .text-block,
+.media > .media-container + .text-block {
     margin-top: 4.5rem;
 }
 
 .main > .text-block + .download-link,
 .main > .list-main + .download-link,
-.main > .one-item + .back-link {
+.main > .media + .back-link {
     margin-top: 4.5rem;
 }
 
@@ -890,23 +890,23 @@ body.unclickable .modal-image-container {
     margin-left: 0.5rem;
 }
 
-.one-item-list {
+.media-list {
     margin-top: 1.55rem;
 }
 
 .carousel-figcaption > li > ul > li + li,
-.one-item-list > li + li {
+.media-list > li + li {
     margin-top: 1.25em;
 }
 
 .carousel-link,
-.one-item-link,
-.one-item-note {
+.media-link,
+.media-note {
     margin-top: 1.6rem;
 }
 
 .carousel.has-link > .carousel-description,
-.one-item.has-link > .one-item-description {
+.media.has-link > .media-description {
     margin-top: 1.25rem;
 }
 
@@ -1002,12 +1002,12 @@ body.unclickable .modal-image-container {
     }
 
     .carousel-container,
-    .one-item-container {
+    .media-container {
         flex-direction: row;
     }
 
     .carousel figcaption div,
-    .one-item .one-item-figcaption {
+    .media .media-figcaption {
         display: flex;
         flex-direction: column;
         justify-content: space-between;
@@ -1043,12 +1043,12 @@ body.unclickable .modal-image-container {
     /* Carousel */
 
     .carousel-box,
-    .one-item-box {
+    .media-box {
         flex: 0 0 50%;
     }
 
     .carousel figcaption,
-    .one-item .one-item-figcaption {
+    .media .media-figcaption {
         flex: 1;
     }
 
@@ -1091,18 +1091,18 @@ body.unclickable .modal-image-container {
     }*/
 
     .carousel-container > div + figcaption,
-    .one-item-container > .one-item-box + .one-item-figcaption {
+    .media-container > .media-box + .media-figcaption {
         margin-top: 0;
         margin-left: 2rem;
     }
 
-    .one-item-list {
+    .media-list {
         margin-top: -0.2rem;
     }
 
     .carousel-link,
-    .one-item-link,
-    .one-item-note {
+    .media-link,
+    .media-note {
         margin-top: 1.3rem;
     }
 
@@ -1111,7 +1111,7 @@ body.unclickable .modal-image-container {
     }
 
     .carousel.has-link > .carousel-description,
-    .one-item.has-link > .one-item-description {
+    .media.has-link > .media-description {
         margin-top: 1.5rem;
     }
 

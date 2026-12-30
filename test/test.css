@@ -95,7 +95,7 @@ h1,
 .menu-open,
 .lang-switcher,
 .carousel-link,
-.one-item-link,
+.media-link,
 .download-link,
 .footer p,
 .four-zero-four a {
@@ -501,7 +501,7 @@ li {
 
 /* One item */
 
-.one-item {
+.media {
     display: flex;
     flex-direction: column;
 }
@@ -509,13 +509,13 @@ li {
 /* Carousel */
 
 .carousel,
-.one-item {
+.media {
     display: flex;
     flex-direction: column;
 }
 
 .carousel-container,
-.one-item-container {
+.media-container {
     display: flex;
     flex-direction: column;
 }
@@ -556,7 +556,7 @@ li {
 /* Links */
 
 .carousel-link,
-.one-item-link,
+.media-link,
 .download-link,
 .four-zero-four {
     font-size: 0.75rem;
@@ -807,7 +807,7 @@ body.unclicable .modal-image-container {
 .main > *:first-child + *,
 .main > h2 + *,
 .carousel > * + *,
-.one-item > * + * {
+.media > * + * {
     margin-top: 1.5rem;
 }
 
@@ -816,7 +816,7 @@ body.unclicable .modal-image-container {
 .table-main > tbody tr > td:last-child > ul > li + li,
 .list-main > h2 + ul,
 .carousel-description > p + p,
-.one-item-description > p + p {
+.media-description > p + p {
     margin-top: 1.5em;
 }
 
@@ -824,7 +824,7 @@ body.unclicable .modal-image-container {
     margin-top: 0.5rem;
 }
 
-.one-item-container > div + figcaption {
+.media-container > div + figcaption {
     margin-top: 1.5rem;
 }
 
@@ -833,17 +833,17 @@ body.unclicable .modal-image-container {
 }
 
 .carousel-figcaption > li > ul > li + li,
-.one-item-list > li + li {
+.media-list > li + li {
     margin-top: 1.25em;
 }
 
 .carousel-link,
-.one-item-link {
+.media-link {
     margin-top: 1.5rem;
 }
 
 .carousel.has-link > .carousel-description,
-.one-item.has-link > .one-item-description {
+.media.has-link > .media-description {
     margin-top: 1.25rem;
 }
 
@@ -939,12 +939,12 @@ body.unclicable .modal-image-container {
     }
 
     .carousel-container,
-    .one-item-container {
+    .media-container {
         flex-direction: row;
     }
 
     .carousel figcaption div,
-    .one-item figcaption {
+    .media figcaption {
         display: flex;
         flex-direction: column;
         justify-content: space-between;
@@ -953,12 +953,12 @@ body.unclicable .modal-image-container {
     /* Carousel */
 
     .carousel-box,
-    .one-item-box {
+    .media-box {
         flex: 0 0 50%;
     }
 
     .carousel figcaption,
-    .one-item figcaption {
+    .media figcaption {
         flex: 1;
     }
 
@@ -1001,13 +1001,13 @@ body.unclicable .modal-image-container {
     }*/
 
     .carousel-container > div + figcaption,
-    .one-item-container > div + figcaption {
+    .media-container > div + figcaption {
         margin-top: 0;
         margin-left: 2rem;
     }
 
     .carousel-link,
-    .one-item-link {
+    .media-link {
         margin-top: 1.3rem;
     }
 
@@ -1016,7 +1016,7 @@ body.unclicable .modal-image-container {
     }
 
     .carousel.has-link > .carousel-description,
-    .one-item.has-link > .one-item-description {
+    .media.has-link > .media-description {
         margin-top: 1.5rem;
     }
 
