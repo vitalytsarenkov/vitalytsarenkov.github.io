@@ -833,7 +833,7 @@ body.unclicable .modal-image-container {
 }
 
 .carousel-figcaption > li > ul > li + li,
-.one-item-figcaption > li + li {
+.one-item-list > li + li {
     margin-top: 1.25em;
 }
 
