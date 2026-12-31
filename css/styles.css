@@ -392,7 +392,7 @@ li {
 }
 
 .menu > .section-end + li {
-    margin-top: 1.4em;
+    margin-top: 1.4rem;
 }
 
 .current-page a {
@@ -531,7 +531,7 @@ li {
 }
 
 .media-list > li + li {
-    margin-top: 1.25em;
+    margin-top: 1.25rem;
 }
 
 .media-link,
@@ -576,7 +576,7 @@ li {
 }
 
 .text-block > p + p {
-    margin-top: 1.4em;
+    margin-top: 1.4rem;
 }
 
 .table-block caption {
@@ -593,11 +593,11 @@ li {
 }
 
 .table-block > tbody tr > td:last-child > ul > li + li {
-    margin-top: 1.4em;
+    margin-top: 1.4rem;
 }
 
 .list-block > h2 + ul {
-    margin-top: 1.4em;
+    margin-top: 1.4rem;
 }
 
 .download-link {
@@ -927,7 +927,7 @@ body.unclickable .modal-image-container {
 }
 
 .carousel-figcaption > li > ul > li + li {
-    margin-top: 1.25em;
+    margin-top: 1.25rem;
 }
 
 .carousel-link {
@@ -937,7 +937,7 @@ body.unclickable .modal-image-container {
 }
 
 .carousel-description > p + p {
-    margin-top: 1.4em;
+    margin-top: 1.4rem;
 }
 
 .carousel.has-link > .carousel-description {
@@ -945,7 +945,7 @@ body.unclickable .modal-image-container {
 }
 
 .media-description > p + p {
-    margin-top: 1.4em;
+    margin-top: 1.4rem;
 }
 
 .media.has-link > .media-description {
