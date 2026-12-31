@@ -380,15 +380,15 @@ td {
     flex-direction: column;
 }
 
-.table-main caption {
+.table-block caption {
     text-align: left;
 }
 
-.table-main td {
+.table-block td {
     padding-top: 1.5rem;
 }
 
-.table-main tr td:last-child {
+.table-block tr td:last-child {
     padding-left: 2rem;
     width: 100%;
 }
@@ -813,8 +813,8 @@ body.unclicable .modal-image-container {
 
 .menu > .section-end + li,
 .text-block > p + p,
-.table-main > tbody tr > td:last-child > ul > li + li,
-.list-main > h2 + ul,
+.table-block > tbody tr > td:last-child > ul > li + li,
+.list-block > h2 + ul,
 .carousel-description > p + p,
 .media-description > p + p {
     margin-top: 1.5em;

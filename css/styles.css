@@ -399,20 +399,20 @@ li {
     color: var(--hover-color);
 }
 
-.social-media-icons {
+.social-media {
     margin-top: 1.9rem;
 }
 
-.social-media-icons ul {
+.social-media ul {
     display: flex;
     align-items: center;
 }
 
-.social-media-icons li + li {
+.social-media li + li {
     margin-left: 0.5rem;
 }
 
-.social-media {
+.social-media-link {
     display: block;
 
     line-height: 0;
@@ -469,16 +469,16 @@ li {
     margin-top: 1.4rem;
 }
 
-.main > * + .table-main {
+.main > * + .table-block {
     margin-top: 4.2rem;
 }
 
-.main > * + .list-main {
+.main > * + .list-block {
     margin-top: 4.2rem;
 }
 
 .main > .text-block + .download-link,
-.main > .list-main + .download-link {
+.main > .list-block + .download-link {
     margin-top: 4.5rem;
 }
 
@@ -579,24 +579,24 @@ li {
     margin-top: 1.4em;
 }
 
-.table-main caption {
+.table-block caption {
     text-align: left;
 }
 
-.table-main td {
+.table-block td {
     padding-top: 1.4rem;
 }
 
-.table-main tr td:last-child {
+.table-block tr td:last-child {
     width: 100%;
     padding-left: 2rem;
 }
 
-.table-main > tbody tr > td:last-child > ul > li + li {
+.table-block > tbody tr > td:last-child > ul > li + li {
     margin-top: 1.4em;
 }
 
-.list-main > h2 + ul {
+.list-block > h2 + ul {
     margin-top: 1.4em;
 }
 
